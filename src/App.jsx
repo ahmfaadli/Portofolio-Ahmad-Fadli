@@ -31,6 +31,7 @@ const Siom = lazy(() => import("./Pages/Projects/Siom"));
 const Haydro = lazy(() => import("./Pages/Projects/Haydro"));
 const Powerbi = lazy(() => import("./Pages/Projects/Powerbi"));
 const Tableau = lazy(() => import("./Pages/Projects/Tableau"));
+const Email = lazy(() => import("./Pages/Email/Email"));
 
 function Home() {
   return (
@@ -90,6 +91,7 @@ export default function App() {
         <Route path="/Projects/Haydro" element={<Haydro />} />
         <Route path="/Projects/Powerbi" element={<Powerbi />} />
         <Route path="/Projects/Tableau" element={<Tableau />} />
+        <Route path="/Email/Email" element={<Email />} />
       </Routes>
     </Suspense>
   );

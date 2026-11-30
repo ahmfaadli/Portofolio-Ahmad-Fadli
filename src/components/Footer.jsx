@@ -6,6 +6,7 @@ import {
   FaYoutube,
   FaWhatsapp,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -79,59 +80,43 @@ export default function Footer() {
               "
             >
               <li>
-                <a
-                  href="#Hero"
-                  className="hover:text-purple-400 transition"
-                >
-                  Home
+                <a href="#about" className="hover:text-purple-400 transition">
+                  Tentang Saya
+                </a>
+              </li>
+
+              <li>
+                <a href="#skills" className="hover:text-purple-400 transition">
+                  Portofolio
                 </a>
               </li>
 
               <li>
                 <a
-                  href="#About"
+                  href="#education"
                   className="hover:text-purple-400 transition"
                 >
-                  About
+                  Pendidikan
                 </a>
               </li>
 
               <li>
                 <a
-                  href="#Education"
+                  href="#experience"
                   className="hover:text-purple-400 transition"
                 >
-                  Education
+                  Pengalaman
                 </a>
               </li>
 
               <li>
                 <a
-                  href="#Work"
+                  href="#certificates"
                   className="hover:text-purple-400 transition"
                 >
-                  Experience
+                  Sertifikat
                 </a>
               </li>
-
-              <li>
-                <a
-                  href="#Skill"
-                  className="hover:text-purple-400 transition"
-                >
-                  Projects
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#Certificates"
-                  className="hover:text-purple-400 transition"
-                >
-                  Certificates
-                </a>
-              </li>
-
             </ul>
           </div>
 
@@ -162,9 +147,7 @@ export default function Footer() {
             >
               <p>📍 Bogor, Indonesia</p>
 
-              <p className="break-words">
-                📧 ahmadfaadli05@gmail.com
-              </p>
+              <p className="break-words">📧 ahmadfaadli05@gmail.com</p>
 
               <p>📱 +62 8569 3757 693</p>
             </div>
@@ -186,7 +169,7 @@ export default function Footer() {
               "
             >
               <a
-                href="https://github.com/"
+                href="https://github.com/ahmfaadli"
                 target="_blank"
                 rel="noreferrer"
                 className="
@@ -213,7 +196,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://linkedin.com/"
+                href="https://www.linkedin.com/in/ahmad-fadli-64633a244/"
                 target="_blank"
                 rel="noreferrer"
                 className="
@@ -240,7 +223,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://instagram.com/"
+                href="https://www.instagram.com/faadlli._/"
                 target="_blank"
                 rel="noreferrer"
                 className="
@@ -266,33 +249,38 @@ export default function Footer() {
                 <FaInstagram />
               </a>
 
-              <a
-                href="mailto:email@gmail.com"
-                className="
-                  w-8
-                  h-8
-                  md:w-9
-                  md:h-9
-                  lg:w-10
-                  lg:h-10
+              <a>
+                <Link
+                  to="/Email/Email"
+                  aria-label="Email"
+                  className="
+                  w-11
+                  h-11
                   rounded-full
-                  bg-white/5
                   border
-                  border-white/10
+                  border-white/20
                   flex
                   items-center
                   justify-center
-                  text-xs
-                  md:text-sm
-                  hover:bg-purple-600
+                  hover:bg-cyan-400
+                  hover:text-black
                   transition
+
+                  max-md:w-10
+                  max-md:h-10
+                  max-md:text-base
+
+                  max-[374px]:w-9
+                  max-[374px]:h-9
+                  max-[374px]:text-sm
                 "
-              >
-                <FaEnvelope />
+                >
+                  <FaEnvelope />
+                </Link>
               </a>
 
               <a
-                href="https://wa.me/628xxxxxxxxxx"
+                href="https://wa.me/qr/MCN447TT7DU3D1"
                 target="_blank"
                 rel="noreferrer"
                 className="

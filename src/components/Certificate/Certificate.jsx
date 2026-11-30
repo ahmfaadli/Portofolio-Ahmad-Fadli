@@ -18,6 +18,27 @@ export default function Certificates() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [showAll, setShowAll] = useState(false);
 
+  // Menentukan apakah perangkat sedang menggunakan ukuran mobile.
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+
+    const handleResize = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    // Set kondisi awal
+    handleResize();
+
+    // Update ketika ukuran layar berubah
+    mediaQuery.addEventListener("change", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleResize);
+    };
+  }, []);
+
   // Filter kategori tetap berdasarkan category masing-masing.
   const filteredCertificates = useMemo(() => {
     if (activeCategory === "all") {
@@ -50,10 +71,14 @@ export default function Certificates() {
     );
   }, [activeCategory]);
 
+  // Mobile maksimal 10 sertifikat.
+  // Desktop/tablet tetap menggunakan INITIAL_VISIBLE.
+  const visibleLimit = isMobile ? 10 : INITIAL_VISIBLE;
+
   // Batasi jumlah sertifikat yang ditampilkan sebelum Show More.
   const visibleCertificates = showAll
     ? filteredCertificates
-    : filteredCertificates.slice(0, INITIAL_VISIBLE);
+    : filteredCertificates.slice(0, visibleLimit);
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
