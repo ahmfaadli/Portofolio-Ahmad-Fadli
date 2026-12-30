@@ -65,7 +65,7 @@ const personJsonLd = {
   sameAs: [
     config.social.github,
     config.social.linkedin,
-    config.social.twitter,
+    config.social.whatsapp,
     config.social.instagram,
   ],
 };

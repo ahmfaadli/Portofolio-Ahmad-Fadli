@@ -47,7 +47,7 @@ export function GET() {
     `- Contact form: ${config.site}/#contact`,
     `- GitHub: ${config.social.github}`,
     `- LinkedIn: ${config.social.linkedin}`,
-    `- X: ${config.social.twitter}`,
+    `- WhatsApp: ${config.social.whatsapp}`,
     `- Instagram: ${config.social.instagram}`,
     "",
   ].join("\n");

@@ -1,5 +1,4 @@
 import React, { Suspense } from "react";
-import { footer } from "./config";
 import SocialMediaButtons from "../social/social-media-icons";
 import { config } from "@/data/config";
 import { MapPin } from "lucide-react";
