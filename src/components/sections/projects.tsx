@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useMemo, useState } from "react";
@@ -192,19 +193,25 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </h3>
 
               <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex w-fit items-center gap-2 border border-border text-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-muted transition-colors"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  GitHub
-                </a>
+                {/* Tombol GitHub hanya muncul jika URL tersedia */}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-fit items-center gap-2 border border-border text-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-muted transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    GitHub
+                  </a>
+                )}
 
+                {/* Tombol Visit Project membuka tab baru */}
                 {project.to !== "#" && (
                   <Link
                     href={project.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex w-fit items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors"
                   >
                     Visit Project

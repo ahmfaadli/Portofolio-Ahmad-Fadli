@@ -27,21 +27,21 @@ const config = {
   site: "https://www.portofolio-ahmadfadli.my.id",
 
   // GitHub configuration
-  githubUsername: "USERNAME_GITHUB_KAMU",
+  githubUsername: "https://github.com/ahmfaadli",
   githubRepo: "NAMA_REPOSITORY_KAMU",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
 
-  portfoliosHere: "https://github.com/USERNAME_GITHUB_KAMU",
+  portfoliosHere: "https://github.com/",
 
   social: {
     whatsapp: "https://wa.me/62XXXXXXXXXX",
-    linkedin: "LINKEDIN_KAMU",
-    instagram: "INSTAGRAM_KAMU",
+    linkedin: "https://www.linkedin.com/in/ahmad-fadli-64633a244/",
+    instagram: "https://www.instagram.com/faadlli._/",
     facebook: "FACEBOOK_KAMU",
-    github: "https://github.com/USERNAME_GITHUB_KAMU",
+    github: "https://github.com/ahmfaadli",
     tiktok: "TIKTOK_KAMU",
   },
 };
