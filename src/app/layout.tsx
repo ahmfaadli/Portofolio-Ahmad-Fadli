@@ -10,10 +10,7 @@ import { Providers } from "@/components/providers";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { UMAMI_SRC } from "@/lib/umami";
 
-/* Single type family — Space Grotesk (sans-serif, high x-height, weights
- * 300–700). It backs BOTH --font-sans (body/labels) and, via the Tailwind
- * `font-display` mapping, every heading (`font-display` class + h1–h6 rule).
- * Weight/letter-spacing per text role are set in globals.css. */
+/* Single type family — Space Grotesk */
 const spaceGroteskSans = Space_Grotesk({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -22,13 +19,24 @@ const spaceGroteskSans = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
   description: config.description.long,
   keywords: config.keywords,
   authors: [{ name: config.author }],
+
+  // Website favicon
+  icons: {
+    icon: [
+      {
+        url: "/assets/favicon.ico",
+        type: "image/x-icon",
+      },
+    ],
+    shortcut: "/assets/favicon.ico",
+  },
+
   openGraph: {
     title: config.title,
     description: config.description.short,
@@ -43,12 +51,14 @@ export const metadata: Metadata = {
     ],
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
     title: config.title,
     description: config.description.short,
     images: [config.ogImg],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -83,10 +93,12 @@ export default function RootLayout({
     >
       <head>
         <link rel="me" href={config.portfoliosHere} />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+
         {process.env.UMAMI_SITE_ID && (
           <Script
             defer
@@ -95,12 +107,14 @@ export default function RootLayout({
           />
         )}
       </head>
+
       <body>
         <Providers>
           <SiteFrame githubStars={<GitHubStars className="mr-4" />}>
             {children}
           </SiteFrame>
         </Providers>
+
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}

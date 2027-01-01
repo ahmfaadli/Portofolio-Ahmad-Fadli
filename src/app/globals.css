@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,10 +9,7 @@ body {
 
 @layer base {
   :root {
-    /* â”€â”€ Red gradient theme (light mode) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-       Deep crimson/burgundy inspired by Apple's premium UI aesthetics.
-       All surface tokens are built from warm-dark reds so the gradient
-       background feels continuous across cards, popovers, and inputs.    */
+    /* Red gradient theme */
     --background: 350 60% 6%;
     --foreground: 0 0% 96%;
     --card: 350 55% 9%;
@@ -32,22 +30,25 @@ body {
     --input: 350 35% 18%;
     --ring: 0 0% 80%;
     --radius: 0.5rem;
+
     --chart-1: 0 72% 51%;
     --chart-2: 350 60% 45%;
     --chart-3: 340 50% 35%;
     --chart-4: 10 65% 55%;
     --chart-5: 20 75% 50%;
-    /* accent helpers */
+
+    /* Accent helpers */
     --brand: #f5f5f5;
     --accent-solid: #f5f5f5;
     --accent-glow: rgba(255, 60, 60, 0.45);
-    /* gradient stops used by body::before */
+
+    /* Red gradient colors */
     --grad-top: #ff3c3c;
     --grad-mid: #ff6e3c;
-    --grad-low: #1e1e1e;
+    --grad-low: #a91f2c;
   }
 
-  /* Dark mode uses the same red-dark palette â€” portfolio is dark-first. */
+  /* Dark theme */
   .dark {
     --background: 350 60% 6%;
     --foreground: 0 0% 96%;
@@ -68,18 +69,20 @@ body {
     --border: 350 35% 18%;
     --input: 350 35% 18%;
     --ring: 0 0% 80%;
+
     --chart-1: 0 72% 51%;
     --chart-2: 350 60% 45%;
     --chart-3: 340 50% 35%;
     --chart-4: 10 65% 55%;
     --chart-5: 20 75% 50%;
-    /* accent helpers */
+
     --brand: #f5f5f5;
     --accent-solid: #f5f5f5;
     --accent-glow: rgba(255, 60, 60, 0.45);
+
     --grad-top: #ff3c3c;
     --grad-mid: #ff6e3c;
-    --grad-low: #1e1e1e;
+    --grad-low: #a91f2c;
   }
 }
 
@@ -88,87 +91,91 @@ body {
     @apply border-border;
   }
 
-  /* Regular (400) is the site-wide default weight, so descriptions and body
-     copy read comfortably. Headings get 700 from the h1â€“h6 rule below; labels
-     and small category text carry their own font-medium/semibold utility. */
   html {
     font-weight: 400;
-    /* Dark mode is the single permanent theme â€” native UI (scrollbars, form
-       controls) follows the dark palette, and the canvas behind the page is
-       dark from the first paint so a light flash can never show. */
     color-scheme: dark;
-    /* Dark-gray canvas behind the page â€” matches the gradient's dark
-       bookend so the first paint and overscroll edges never flash. */
-    background-color: #1e1e1e;
+
+    /* Red base instead of dark gray */
+    background-color: #a91f2c;
+
+    /* Prevent horizontal overflow without breaking sticky */
+    overflow-x: clip;
   }
 
   body {
-    /* No solid background here: body::before carries the gradient layer, and
-       a background on body itself would paint OVER that fixed pseudo-element
-       (a negative z-index child paints below the parent's own background),
-       which is what hid the gradient behind a solid colour before. */
+    /* Background handled by fixed pseudo-element */
     background: transparent;
+
     @apply text-foreground;
-    /* Uniform digit widths â€” keeps counters, dates and stats steady while
-       their values change (Space Grotesk ships tabular figures). */
+
     font-variant-numeric: tabular-nums;
     position: relative;
+    overflow-x: clip;
+    max-width: 100%;
+    min-height: 100vh;
   }
+
+  /* =========================================
+     GLOBAL RED GRADIENT BACKGROUND
+     Consistent from Hero to Let's Work Together
+     ========================================= */
 
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    /* â”€â”€ Bright crimson â†’ warm red-orange over charcoal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-       Two strong warm cores (bright crimson #FF3C3C and red-orange #FF6E3C)
-       carry the page's red energy at clearly visible opacity, easing outward
-       through mid crimson into a dark-gray â†’ near-black sweep. The glow
-       positions and strengths stay uneven and layered so the field reads
-       organic rather than mechanical, and the fixed layer keeps the same
-       gradation from hero to footer, bottom of the scroll included. */
-    background-color: #1e1e1e;
+
+    /* Red base color */
+    background-color: #c92736;
+
+    /* Consistent red gradient */
     background-image:
-      /* Bright crimson core â€” upper-left */
+      /* Bright crimson core - upper left */
       radial-gradient(
         ellipse at 18% 15%,
-        rgba(255, 60, 60, 0.78) 0%,
-        rgba(220, 30, 45, 0.5) 38%,
-        rgba(160, 22, 30, 0.22) 60%,
-        transparent 72%
+        rgba(255, 60, 60, 0.88) 0%,
+        rgba(255, 60, 60, 0.62) 38%,
+        rgba(220, 35, 45, 0.28) 62%,
+        transparent 76%
       ),
-      /* Warm red-orange wash â€” upper-right */
+
+      /* Warm red-orange glow - upper right */
       radial-gradient(
         ellipse at 82% 28%,
-        rgba(255, 110, 60, 0.6) 0%,
-        rgba(214, 40, 40, 0.36) 40%,
-        transparent 68%
+        rgba(255, 110, 60, 0.78) 0%,
+        rgba(255, 75, 55, 0.48) 42%,
+        transparent 70%
       ),
-      /* Deep crimson lift â€” bottom-center */
+
+      /* Red glow - bottom center */
       radial-gradient(
         ellipse at 50% 90%,
-        rgba(206, 32, 46, 0.48) 0%,
-        rgba(150, 22, 32, 0.2) 45%,
-        transparent 72%
+        rgba(255, 65, 65, 0.55) 0%,
+        rgba(210, 40, 50, 0.32) 48%,
+        transparent 75%
       ),
-      /* Base: warm dark-gray â†’ charcoal â†’ near-black sweep */
+
+      /* Red gradient base - no charcoal or black */
       linear-gradient(
         160deg,
-        #3a2622 0%,
-        #2c1f1e 30%,
-        #201a1a 60%,
-        #141414 100%
+        #ff3c3c 0%,
+        #f43b3b 25%,
+        #e93439 50%,
+        #d92d38 75%,
+        #a91f2c 100%
       );
+
     background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
+    background-size: 100% 100%;
+
+    /* Fixed viewport background works consistently on mobile */
+    background-attachment: scroll;
+
     pointer-events: none;
   }
 
-  /* Headings share the single sans family (Space Grotesk via --font-sans;
-     the Tailwind `font-display` class maps to the same stack). Bold + slightly
-     tight tracking keeps them solid and compact; elements can still opt out
-     with weight/tracking utilities. */
+  /* Headings */
   h1,
   h2,
   h3,
@@ -179,42 +186,29 @@ body {
     font-weight: 700;
     letter-spacing: -0.01em;
   }
-
-  /* Prevent horizontal overflow on all screen sizes.
-     PENTING: overflow-x:hidden pada <html> menciptakan scroll container baru
-     yang mematikan position:sticky pada seluruh halaman. Gunakan overflow-x:clip
-     sebagai gantinya — clip memblokir konten yang meluber ke kiri/kanan tanpa
-     menciptakan scroll container, sehingga position:sticky tetap bekerja. */
-  html {
-    overflow-x: clip;
-  }
-  body {
-    overflow-x: clip;
-    max-width: 100%;
-  }
 }
 
-/* canvas-confetti injects a canvas with inline z-index */
+/* Canvas confetti */
 body > canvas {
   pointer-events: none !important;
 }
 
-/* Project card scroll-preview: subtle zoom of the floating screenshot on hover.
-   (Tailwind's `group-hover:scale-*` isn't emitted in this config, so it's here.) */
+/* Project card scroll preview */
 .sp-shot {
   transition: transform 0.5s ease-out;
 }
+
 .group:hover .sp-shot {
   transform: scale(1.02);
 }
 
+/* Utility classes */
 @layer utilities {
   .canvas-overlay-mode {
     pointer-events: none;
   }
 
-  /* Category/eyebrow labels: uppercase, wide tracking, medium weight. Shared
-     by badges, chips and small section labels for one consistent voice. */
+  /* Category labels */
   .label-caps {
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -241,16 +235,12 @@ body > canvas {
   }
 }
 
-/* Radix ScrollArea wraps its children in a `display: table; min-width: 100%`
-   element that shrink-wraps to its widest child. A nowrap node (e.g. a quoted
-   reply with `truncate`) makes that table grow past the viewport, so every
-   `min-w-0`/`truncate`/`break-words` below it measures against the inflated
-   width and never wraps. Forcing the wrapper to `block` pins the message
-   column to the viewport width so truncation/wrapping can take effect. */
+/* Radix ScrollArea */
 .chat-scroll-area [data-radix-scroll-area-viewport] > div {
   display: block !important;
 }
 
+/* Motion preferences */
 html[data-motion="off"],
 html[data-motion="off"] *,
 html[data-motion="off"] *::before,
@@ -261,7 +251,7 @@ html[data-motion="off"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* Follow the OS before preference detection; an explicit choice takes priority. */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion="on"]),
   html:not([data-motion="on"]) *,

@@ -213,11 +213,11 @@ const CertificatesSection = () => {
       {selectedCert && (
         <div
           onClick={() => setSelectedCert(null)}
-          className="fixed inset-0 z-[2000] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full sm:max-w-4xl max-h-[92svh] sm:max-h-[90vh] rounded-t-2xl sm:rounded-2xl border border-zinc-700 bg-zinc-900 p-3 sm:p-4 shadow-2xl flex flex-col"
+            className="relative w-full max-w-4xl max-h-[92svh] rounded-2xl border border-zinc-700 bg-zinc-900 p-3 sm:p-4 shadow-2xl flex flex-col"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-3 gap-3 sm:gap-4 shrink-0">
